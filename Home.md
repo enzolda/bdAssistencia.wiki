@@ -1,28 +1,5 @@
 A documentação abaixo deve ser seguida apenas como referência, já que a instância do banco de dados na AWS  foi feita apenas como teste e portanto deverá ser apagada em breve.
 
-# Componentes Principais
-
-## `PessoaScreen`
-### Funcionalidades
-- Cadastro completo de pessoas com validações
-- Busca de relacionamentos (mãe, pai, cônjuge)
-- Listagem de assistências por pessoa
-
-### Validações Implementadas
-
-**Validação de CPF**  
-
-     if (!/^\d{11}$/.test(pessoa.cpf)) {
-       throw new Error("CPF deve conter 11 dígitos");
-     }
-
-**Validação de conjugê**
-
-    function validateConjuge(pessoa) {
-      const idade = Math.floor((new Date() - new Date(pessoa.dtNascimento) / (1000 * 60 * 60 * 24 * 365));
-      return idade >= 18; // + outras regras
-    }
-
 ## Back-End (RDS MySQL)
 **Instância**: database-as  
 **Endpoint**: `database-as.c3gae0w68xh6.sa-east-1.rds.amazonaws.com`  
