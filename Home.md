@@ -12,11 +12,12 @@ A documentação abaixo deve ser seguida apenas como referência, já que a inst
 
 **Validação de CPF**  
 
-    if (!/^\d{11}$/.test(pessoa.cpf)) {
-      throw new Error("CPF deve conter 11 dígitos");
-    }
+     if (!/^\d{11}$/.test(pessoa.cpf)) {
+       throw new Error("CPF deve conter 11 dígitos");
+     }
 
 **Validação de conjugê**
+
     function validateConjuge(pessoa) {
       const idade = Math.floor((new Date() - new Date(pessoa.dtNascimento) / (1000 * 60 * 60 * 24 * 365));
       return idade >= 18; // + outras regras
