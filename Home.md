@@ -1,6 +1,6 @@
 A documentação abaixo deve ser seguida apenas como referência, já que a instância do banco de dados na AWS  foi feita apenas como teste e portanto deverá ser apagada em breve.
 
-## Banco de Dados (RDS MySQL)
+## Back-End (RDS MySQL)
 **Instância**: database-as  
 **Endpoint**: `database-as.c3gae0w68xh6.sa-east-1.rds.amazonaws.com`  
 **Database**: `AssistenciaSocial` (via script.sql)  
