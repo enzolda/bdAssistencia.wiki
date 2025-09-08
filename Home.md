@@ -1,6 +1,41 @@
 A documentação abaixo deve ser seguida apenas como referência, já que a instância do banco de dados na AWS  foi feita apenas como teste e portanto deverá ser apagada em breve.
 
-## Back-End (RDS MySQL)
+# Front-End
+## Início
+### Pré-requisitos
+- Node.js 18+
+- npm 9+
+
+### Instalação
+    npm install
+
+### Configuração
+Crie um arquivo `.env` na raiz
+
+    REACT_APP_API_URL=https://seu-api-id.execute-api.sa-east-1.amazonaws.com/staging
+    REACT_APP_REGION=sa-east-1
+
+### Execução
+    npm start
+Acesse: http://localhost:3000/
+
+## Integração com Back-End AWS
+### Endpoints da API
+Método | Rota | Descrição | Componente
+-- | -- | -- | --
+GET |`/pessoas`Lista todas as pessoas	PessoaScreen
+POST | `/pessoas` | Cadastra nova pessoa | `PessoaScreen`
+GET | `/pessoas/{cpf}` | Busca pessoa por CPF | `PessoaDetail`
+PUT | `/pessoas/{cpf}` | Atualiza dados da pessoa | `PessoaEdit`
+DELETE | `/pessoas/{cpf}` | Remove pessoa | `PessoaList`
+GET | `/casas` | Lista todas as casas | `CasaScreen`
+POST | `/casas` | Cadastra nova casa | `CasaScreen`
+GET | `/assistencias` | Lista assistências | `AssistenciaScreen`
+POST | `/assistencias` | Registra nova assistência | `AssistenciaScreen`
+GET | `/tipos-assistencia` | Lista tipos de assistência | `TipoAssistenciaScreen`
+
+# Back-End
+## RDS MySQL
 **Instância**: database-as  
 **Endpoint**: `database-as.c3gae0w68xh6.sa-east-1.rds.amazonaws.com`  
 **Database**: `AssistenciaSocial` (via script.sql)  
