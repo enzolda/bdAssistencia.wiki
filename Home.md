@@ -34,6 +34,63 @@ GET | `/assistencias` | Lista assistências | `AssistenciaScreen`
 POST | `/assistencias` | Registra nova assistência | `AssistenciaScreen`
 GET | `/tipos-assistencia` | Lista tipos de assistência | `TipoAssistenciaScreen`
 
+## Estrutura de Pastas
+    src/
+    ├── components/
+    │   ├── PessoaScreen.js       # Cadastro e listagem de pessoas
+    │   ├── CasaScreen.js         # Gerenciamento de casas
+    │   ├── AssistenciaScreen.js  # Controle de assistências
+    │   ├── TipoAssistenciaScreen.js # Tipos de recursos
+    │   └── PessoaSearch.js       # Busca de pessoas (autocomplete)
+    ├── services/
+    │   └── api.js                # Configuração axios
+    └── App.js                    # Rotas principais
+
+## Como Usar a API
+### Exemplo: Buscar Pessoas
+    import api from './services/api';
+    
+    // Listar todas as pessoas
+    const response = await api.get('/pessoas');
+    console.log(response.data);
+    
+    // Buscar pessoa específica
+    const pessoa = await api.get(`/pessoas/12345678901`);
+
+### Exemplo: Cadastrar Pessoa
+    const novaPessoa = {
+      cpf: "12345678901",
+      nome: "Maria Silva",
+      sexo: "F",
+      dtNascimento: "1990-01-01",
+      cpfMae: "98765432100",
+      numSapato: 35,
+      tamCamisa: "M"
+    };
+    
+    await api.post('/pessoas', novaPessoa);
+
+## Tecnologias Utilizadas
+* React 19 - Framework principal
+* React Router 7 - Roteamento
+* Material-UI (MUI) - Componentes UI
+* Axios - Cliente HTTP para API
+* Zod - Validação de formulários
+
+## Funcionalidades por Tela
+`PessoaScreen.js`
+* Cadastro com validação de CPF (11 dígitos)
+* Validação de relacionamentos familiares
+* Busca integrada de mãe/pai/cônjuge
+* Listagem paginada de pessoas
+* Campos: nome, sexo, data nascimento, tamanho roupa/calçado
+
+`AssistenciaScreen.js`
+* Registro de diferentes tipos de assistência
+* Controle de alimentos (validade)
+* Controle de roupas (tamanhos P-M-G-GG-XGG)
+* Controle de calçados (numeração 20-50)
+
 # Back-End
 ## RDS MySQL
 **Instância**: database-as  
